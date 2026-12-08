@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@media print {
+  /* Set A4 page margins so Page 2 gets natural top spacing */
+  @page {
+    size: A4 portrait;
+    margin: 12mm 0mm 12mm 0mm; /* Top/Bottom margin creates breathing room on page breaks */
+  }
+
+  /* Force printer engine to preserve dark theme colors and background fill across pages */
+  html, body {
+    background-color: #020617 !important;
+    color: #f8fafc !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Ensure the container stretches to 100% full width like preview */
+  .resume-container {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+  }
+
+  /* Prevent elements from breaking mid-text across page gaps */
+  .print-break-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Add extra padding top to section headers if they land near page splits */
+  .print-section-gap {
+    padding-top: 0.75rem;
+  }
+}
